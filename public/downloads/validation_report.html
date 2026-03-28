@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Nicola Mining — Drill Hole Validation Report</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; background: #0d1117; color: #c9d1d9; padding: 2rem; line-height: 1.5; }
+  h1 { color: #f0f6fc; font-size: 1.5rem; margin-bottom: 0.25rem; }
+  h2 { color: #f0f6fc; font-size: 1.15rem; margin: 1.5rem 0 0.75rem; border-bottom: 1px solid #30363d; padding-bottom: 0.4rem; }
+  h3 { color: #8b949e; font-size: 0.95rem; margin: 1rem 0 0.5rem; }
+  .subtitle { color: #8b949e; font-size: 0.85rem; margin-bottom: 1.5rem; }
+  .summary-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 0.75rem; margin: 1rem 0; }
+  .summary-card { background: #161b22; border: 1px solid #30363d; border-radius: 6px; padding: 1rem; text-align: center; }
+  .summary-card .number { font-size: 2rem; font-weight: 700; }
+  .summary-card .label { font-size: 0.75rem; color: #8b949e; text-transform: uppercase; letter-spacing: 0.05em; }
+  .severity-CRITICAL .number { color: #f85149; }
+  .severity-HIGH .number { color: #d29922; }
+  .severity-MEDIUM .number { color: #58a6ff; }
+  .severity-LOW .number { color: #8b949e; }
+  .severity-INFO .number { color: #56d364; }
+  .badge { display: inline-block; padding: 0.1rem 0.5rem; border-radius: 3px; font-size: 0.7rem; font-weight: 600; text-transform: uppercase; }
+  .badge-CRITICAL { background: #f8514922; color: #f85149; border: 1px solid #f8514944; }
+  .badge-HIGH { background: #d2992222; color: #d29922; border: 1px solid #d2992244; }
+  .badge-MEDIUM { background: #58a6ff22; color: #58a6ff; border: 1px solid #58a6ff44; }
+  .badge-LOW { background: #8b949e22; color: #8b949e; border: 1px solid #8b949e44; }
+  .badge-INFO { background: #56d36422; color: #56d364; border: 1px solid #56d36444; }
+  table { width: 100%; border-collapse: collapse; margin: 0.5rem 0; font-size: 0.82rem; }
+  th { background: #161b22; color: #8b949e; text-align: left; padding: 0.5rem 0.75rem; border-bottom: 2px solid #30363d; font-weight: 600; text-transform: uppercase; font-size: 0.7rem; letter-spacing: 0.04em; }
+  td { padding: 0.4rem 0.75rem; border-bottom: 1px solid #21262d; vertical-align: top; }
+  tr:hover td { background: #161b2288; }
+  .mono { font-family: 'Cascadia Code', 'Fira Code', 'Consolas', monospace; font-size: 0.78rem; }
+  .file-section { background: #161b22; border: 1px solid #30363d; border-radius: 6px; padding: 1rem 1.25rem; margin: 0.75rem 0; }
+  .file-header { cursor: pointer; display: flex; justify-content: space-between; align-items: center; }
+  .file-header:hover { color: #58a6ff; }
+  .file-count { font-size: 0.8rem; color: #8b949e; }
+  .pipeline-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 0.5rem; margin: 1rem 0; }
+  .stat { background: #161b22; border: 1px solid #30363d; border-radius: 4px; padding: 0.6rem 1rem; display: flex; justify-content: space-between; }
+  .stat .key { color: #8b949e; }
+  .stat .val { color: #f0f6fc; font-weight: 600; font-family: monospace; }
+  footer { margin-top: 2rem; padding-top: 1rem; border-top: 1px solid #30363d; color: #484f58; font-size: 0.75rem; }
+</style>
+</head>
+<body>
+
+<h1>Drill Hole Data Validation Report</h1>
+<p class="subtitle">Generated 2026-03-28 09:26:31 | Nicola Mining Inc. | Carpenter AI Pipeline v0.1</p>
+
+<h2>Pipeline Summary</h2>
+<div class="pipeline-stats">
+  <div class="stat"><span class="key">Files scanned</span><span class="val">35</span></div>
+  <div class="stat"><span class="key">Files ingested</span><span class="val">3</span></div>
+  <div class="stat"><span class="key">Files rejected</span><span class="val">1</span></div>
+  <div class="stat"><span class="key">Files flagged</span><span class="val">1</span></div>
+  <div class="stat"><span class="key">Holes loaded</span><span class="val">1</span></div>
+  <div class="stat"><span class="key">Total issues</span><span class="val">8</span></div>
+</div>
+
+<h2>Issues by Severity</h2>
+<div class="summary-grid">
+  
+  <div class="summary-card severity-CRITICAL">
+    <div class="number">1</div>
+    <div class="label">CRITICAL</div>
+  </div>
+  
+  <div class="summary-card severity-HIGH">
+    <div class="number">1</div>
+    <div class="label">HIGH</div>
+  </div>
+  
+  <div class="summary-card severity-MEDIUM">
+    <div class="number">6</div>
+    <div class="label">MEDIUM</div>
+  </div>
+  
+  <div class="summary-card severity-LOW">
+    <div class="number">0</div>
+    <div class="label">LOW</div>
+  </div>
+  
+  <div class="summary-card severity-INFO">
+    <div class="number">0</div>
+    <div class="label">INFO</div>
+  </div>
+  
+</div>
+
+<h2>LeapFrog Export Summary</h2>
+<div class="pipeline-stats">
+  
+  <div class="stat"><span class="key">collar.csv</span><span class="val">1 rows</span></div>
+  
+  <div class="stat"><span class="key">survey.csv</span><span class="val">6 rows</span></div>
+  
+  <div class="stat"><span class="key">lithology.csv</span><span class="val">17 rows</span></div>
+  
+  <div class="stat"><span class="key">assays.csv</span><span class="val">114 rows</span></div>
+  
+</div>
+
+<h2>All Issues (8)</h2>
+<table>
+  <thead>
+    <tr>
+      <th>Severity</th>
+      <th>Rule</th>
+      <th>File</th>
+      <th>Sheet</th>
+      <th>Row</th>
+      <th>Field</th>
+      <th>Value</th>
+      <th>Message</th>
+    </tr>
+  </thead>
+  <tbody>
+    
+    <tr>
+      <td><span class="badge badge-CRITICAL">CRITICAL</span></td>
+      <td class="mono">F01</td>
+      <td class="mono"></td>
+      <td></td>
+      <td></td>
+      <td class="mono"></td>
+      <td class="mono"></td>
+      <td>Excel lock/temp file detected: &#39;~$MR-25-001-CoreLog-Full.xlsx&#39;. This file must be excluded from ingestion.</td>
+    </tr>
+    
+    <tr>
+      <td><span class="badge badge-HIGH">HIGH</span></td>
+      <td class="mono">F04</td>
+      <td class="mono"></td>
+      <td></td>
+      <td></td>
+      <td class="mono"></td>
+      <td class="mono"></td>
+      <td>File &#39;PRE 2015 Assay Summary-errors-fixed.csv&#39; indicates errors were fixed, but no original (unfixed) version is available in the data package. Audit trail of corrections is incomplete.</td>
+    </tr>
+    
+    <tr>
+      <td><span class="badge badge-MEDIUM">MEDIUM</span></td>
+      <td class="mono">F02</td>
+      <td class="mono"></td>
+      <td></td>
+      <td></td>
+      <td class="mono"></td>
+      <td class="mono"></td>
+      <td>Draft file detected: &#39;2016_Assay_Compilation_Draft.csv&#39;. Data may be incomplete or unverified. Requires override to ingest.</td>
+    </tr>
+    
+    <tr>
+      <td><span class="badge badge-MEDIUM">MEDIUM</span></td>
+      <td class="mono">X04</td>
+      <td class="mono">database</td>
+      <td>fact_lithology</td>
+      <td></td>
+      <td class="mono">lith_code_raw</td>
+      <td class="mono">OB</td>
+      <td>Code &#39;OB&#39; in fact_lithology.lith_code_raw has no matching entry in ref_codes (code_type=&#39;lithology&#39;). Needs mapping via lookup, fuzzy match, or AI-assisted classification.</td>
+    </tr>
+    
+    <tr>
+      <td><span class="badge badge-MEDIUM">MEDIUM</span></td>
+      <td class="mono">X04</td>
+      <td class="mono">database</td>
+      <td>fact_lithology</td>
+      <td></td>
+      <td class="mono">lith_code_raw</td>
+      <td class="mono">A</td>
+      <td>Code &#39;A&#39; in fact_lithology.lith_code_raw has no matching entry in ref_codes (code_type=&#39;lithology&#39;). Needs mapping via lookup, fuzzy match, or AI-assisted classification.</td>
+    </tr>
+    
+    <tr>
+      <td><span class="badge badge-MEDIUM">MEDIUM</span></td>
+      <td class="mono">X04</td>
+      <td class="mono">database</td>
+      <td>fact_lithology</td>
+      <td></td>
+      <td class="mono">lith_code_raw</td>
+      <td class="mono">G</td>
+      <td>Code &#39;G&#39; in fact_lithology.lith_code_raw has no matching entry in ref_codes (code_type=&#39;lithology&#39;). Needs mapping via lookup, fuzzy match, or AI-assisted classification.</td>
+    </tr>
+    
+    <tr>
+      <td><span class="badge badge-MEDIUM">MEDIUM</span></td>
+      <td class="mono">X04</td>
+      <td class="mono">database</td>
+      <td>fact_lithology</td>
+      <td></td>
+      <td class="mono">lith_code_raw</td>
+      <td class="mono">MO</td>
+      <td>Code &#39;MO&#39; in fact_lithology.lith_code_raw has no matching entry in ref_codes (code_type=&#39;lithology&#39;). Needs mapping via lookup, fuzzy match, or AI-assisted classification.</td>
+    </tr>
+    
+    <tr>
+      <td><span class="badge badge-MEDIUM">MEDIUM</span></td>
+      <td class="mono">X04</td>
+      <td class="mono">database</td>
+      <td>fact_lithology</td>
+      <td></td>
+      <td class="mono">lith_code_raw</td>
+      <td class="mono">BX</td>
+      <td>Code &#39;BX&#39; in fact_lithology.lith_code_raw has no matching entry in ref_codes (code_type=&#39;lithology&#39;). Needs mapping via lookup, fuzzy match, or AI-assisted classification.</td>
+    </tr>
+    
+  </tbody>
+</table>
+
+<h2>Files Processed</h2>
+
+<div class="file-section">
+  <div class="file-header">
+    <span class="mono">MR-25-001-CoreLog-Full.xlsx</span>
+    <span class="file-count">
+      <span class="badge badge-INFO">2025</span>
+      
+    </span>
+  </div>
+</div>
+
+<div class="file-section">
+  <div class="file-header">
+    <span class="mono">QAQC_report-2026-02-02-withcomments.xlsx</span>
+    <span class="file-count">
+      <span class="badge badge-INFO">2017</span>
+      
+    </span>
+  </div>
+</div>
+
+<div class="file-section">
+  <div class="file-header">
+    <span class="mono">combined_samples-2026-02-20-withcomments.csv</span>
+    <span class="file-count">
+      <span class="badge badge-INFO">2025</span>
+      
+    </span>
+  </div>
+</div>
+
+<div class="file-section">
+  <div class="file-header">
+    <span class="mono">~$MR-25-001-CoreLog-Full.xlsx</span>
+    <span class="file-count">
+      <span class="badge badge-CRITICAL">REJECTED</span> Excel lock file (~$ prefix)
+      
+    </span>
+  </div>
+</div>
+
+<div class="file-section">
+  <div class="file-header">
+    <span class="mono">2016_Assay_Compilation_Draft.csv</span>
+    <span class="file-count">
+      <span class="badge badge-MEDIUM">DRAFT</span>
+      
+    </span>
+  </div>
+</div>
+
+<div class="file-section">
+  <div class="file-header">
+    <span class="mono">DDH-MRU-001A - Analyses.CSV</span>
+    <span class="file-count">
+      <span class="badge badge-INFO">2016_perhole</span>
+      
+    </span>
+  </div>
+</div>
+
+<div class="file-section">
+  <div class="file-header">
+    <span class="mono">DDH-MRU-001A DH_Maplemont_Assay.xlsx</span>
+    <span class="file-count">
+      <span class="badge badge-INFO">2017</span>
+      
+    </span>
+  </div>
+</div>
+
+<div class="file-section">
+  <div class="file-header">
+    <span class="mono">DDH-MRU-001A - Altern.CSV</span>
+    <span class="file-count">
+      <span class="badge badge-INFO">2016_perhole</span>
+      
+    </span>
+  </div>
+</div>
+
+<div class="file-section">
+  <div class="file-header">
+    <span class="mono">DDH-MRU-001A - Analyses.CSV</span>
+    <span class="file-count">
+      <span class="badge badge-INFO">2016_perhole</span>
+      
+    </span>
+  </div>
+</div>
+
+<div class="file-section">
+  <div class="file-header">
+    <span class="mono">DDH-MRU-001A - Collars.CSV</span>
+    <span class="file-count">
+      <span class="badge badge-INFO">2016_perhole</span>
+      
+    </span>
+  </div>
+</div>
+
+<div class="file-section">
+  <div class="file-header">
+    <span class="mono">DDH-MRU-001A - Interp.CSV</span>
+    <span class="file-count">
+      <span class="badge badge-INFO">2016_perhole</span>
+      
+    </span>
+  </div>
+</div>
+
+<div class="file-section">
+  <div class="file-header">
+    <span class="mono">DDH-MRU-001A - Magnetic Susceptibility and Conductivity.xlsx</span>
+    <span class="file-count">
+      <span class="badge badge-INFO">2017</span>
+      
+    </span>
+  </div>
+</div>
+
+<div class="file-section">
+  <div class="file-header">
+    <span class="mono">DDH-MRU-001A - MinType.CSV</span>
+    <span class="file-count">
+      <span class="badge badge-INFO">2016_perhole</span>
+      
+    </span>
+  </div>
+</div>
+
+<div class="file-section">
+  <div class="file-header">
+    <span class="mono">DDH-MRU-001A - PtLoad.CSV</span>
+    <span class="file-count">
+      <span class="badge badge-INFO">2016_perhole</span>
+      
+    </span>
+  </div>
+</div>
+
+<div class="file-section">
+  <div class="file-header">
+    <span class="mono">DDH-MRU-001A - Rocktype.CSV</span>
+    <span class="file-count">
+      <span class="badge badge-INFO">2016_perhole</span>
+      
+    </span>
+  </div>
+</div>
+
+<div class="file-section">
+  <div class="file-header">
+    <span class="mono">DDH-MRU-001A - Specific Gravity Measurements.xlsx</span>
+    <span class="file-count">
+      <span class="badge badge-INFO">2017</span>
+      
+    </span>
+  </div>
+</div>
+
+<div class="file-section">
+  <div class="file-header">
+    <span class="mono">DDH-MRU-001A - Surveys.CSV</span>
+    <span class="file-count">
+      <span class="badge badge-INFO">2016_perhole</span>
+      
+    </span>
+  </div>
+</div>
+
+<div class="file-section">
+  <div class="file-header">
+    <span class="mono">DDH-MRU-001A - dhFaults.CSV</span>
+    <span class="file-count">
+      <span class="badge badge-INFO">2016_perhole</span>
+      
+    </span>
+  </div>
+</div>
+
+<div class="file-section">
+  <div class="file-header">
+    <span class="mono">DDH-MRU-001A - dhStruct.CSV</span>
+    <span class="file-count">
+      <span class="badge badge-INFO">2016_perhole</span>
+      
+    </span>
+  </div>
+</div>
+
+<div class="file-section">
+  <div class="file-header">
+    <span class="mono">DDH-MRU-001A Altern.CSV</span>
+    <span class="file-count">
+      <span class="badge badge-INFO">2016_perhole</span>
+      
+    </span>
+  </div>
+</div>
+
+<div class="file-section">
+  <div class="file-header">
+    <span class="mono">DDH-MRU-001A Analyses.CSV</span>
+    <span class="file-count">
+      <span class="badge badge-INFO">2016_perhole</span>
+      
+    </span>
+  </div>
+</div>
+
+<div class="file-section">
+  <div class="file-header">
+    <span class="mono">DDH-MRU-001A Assay Interp.xlsx</span>
+    <span class="file-count">
+      <span class="badge badge-INFO">2017</span>
+      
+    </span>
+  </div>
+</div>
+
+<div class="file-section">
+  <div class="file-header">
+    <span class="mono">DDH-MRU-001A Collars.CSV</span>
+    <span class="file-count">
+      <span class="badge badge-INFO">2016_perhole</span>
+      
+    </span>
+  </div>
+</div>
+
+<div class="file-section">
+  <div class="file-header">
+    <span class="mono">DDH-MRU-001A Geotechnical.xlsx</span>
+    <span class="file-count">
+      <span class="badge badge-INFO">2017</span>
+      
+    </span>
+  </div>
+</div>
+
+<div class="file-section">
+  <div class="file-header">
+    <span class="mono">DDH-MRU-001A Interp.CSV</span>
+    <span class="file-count">
+      <span class="badge badge-INFO">2016_perhole</span>
+      
+    </span>
+  </div>
+</div>
+
+<div class="file-section">
+  <div class="file-header">
+    <span class="mono">DDH-MRU-001A MinType.CSV</span>
+    <span class="file-count">
+      <span class="badge badge-INFO">2016_perhole</span>
+      
+    </span>
+  </div>
+</div>
+
+<div class="file-section">
+  <div class="file-header">
+    <span class="mono">DDH-MRU-001A PtLoad.CSV</span>
+    <span class="file-count">
+      <span class="badge badge-INFO">2016_perhole</span>
+      
+    </span>
+  </div>
+</div>
+
+<div class="file-section">
+  <div class="file-header">
+    <span class="mono">DDH-MRU-001A Rocktype.CSV</span>
+    <span class="file-count">
+      <span class="badge badge-INFO">2016_perhole</span>
+      
+    </span>
+  </div>
+</div>
+
+<div class="file-section">
+  <div class="file-header">
+    <span class="mono">DDH-MRU-001A Surveys.CSV</span>
+    <span class="file-count">
+      <span class="badge badge-INFO">2016_perhole</span>
+      
+    </span>
+  </div>
+</div>
+
+<div class="file-section">
+  <div class="file-header">
+    <span class="mono">DDH-MRU-001A dhFaults.CSV</span>
+    <span class="file-count">
+      <span class="badge badge-INFO">2016_perhole</span>
+      
+    </span>
+  </div>
+</div>
+
+<div class="file-section">
+  <div class="file-header">
+    <span class="mono">DDH-MRU-001A dhStruct.CSV</span>
+    <span class="file-count">
+      <span class="badge badge-INFO">2016_perhole</span>
+      
+    </span>
+  </div>
+</div>
+
+<div class="file-section">
+  <div class="file-header">
+    <span class="mono">QAQC_2016_DDH.xlsx</span>
+    <span class="file-count">
+      <span class="badge badge-INFO">2017</span>
+      
+    </span>
+  </div>
+</div>
+
+<div class="file-section">
+  <div class="file-header">
+    <span class="mono">MC_2017_01.xlsx</span>
+    <span class="file-count">
+      <span class="badge badge-INFO">2017</span>
+      
+    </span>
+  </div>
+</div>
+
+<div class="file-section">
+  <div class="file-header">
+    <span class="mono">DDH-MB-1 TO DDH-MB-8 LITHOLOGY.xlsx</span>
+    <span class="file-count">
+      <span class="badge badge-INFO">pre2015</span>
+      
+    </span>
+  </div>
+</div>
+
+<div class="file-section">
+  <div class="file-header">
+    <span class="mono">PRE 2015 Assay Summary-errors-fixed.csv</span>
+    <span class="file-count">
+      <span class="badge badge-INFO">pre2015</span>
+      
+    </span>
+  </div>
+</div>
+
+
+<footer>
+  Carpenter AI Drill Hole Pipeline v0.1 | 2026-03-28 09:26:31
+</footer>
+
+</body>
+</html>

@@ -2,13 +2,14 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Activity, AlertTriangle, FolderOpen, Download, Database } from "lucide-react";
+import { Activity, AlertTriangle, FolderOpen, Download, Upload, Database } from "lucide-react";
 
 const navItems = [
   { href: "/", label: "Pipeline", icon: Activity },
   { href: "/issues", label: "Issues", icon: AlertTriangle },
   { href: "/files", label: "Files", icon: FolderOpen },
   { href: "/exports", label: "Exports", icon: Download },
+  { href: "/upload", label: "Upload", icon: Upload },
 ];
 
 export default function Sidebar() {

@@ -1,0 +1,9 @@
+rule_id,severity,source_file,sheet,row,field,value,expected,message,auto_fixed,fixed_value
+F01,CRITICAL,,,0,,,,Excel lock/temp file detected: '~$MR-25-001-CoreLog-Full.xlsx'. This file must be excluded from ingestion.,False,
+F04,HIGH,,,0,,,,"File 'PRE 2015 Assay Summary-errors-fixed.csv' indicates errors were fixed, but no original (unfixed) version is available in the data package. Audit trail of corrections is incomplete.",False,
+F02,MEDIUM,,,0,,,,Draft file detected: '2016_Assay_Compilation_Draft.csv'. Data may be incomplete or unverified. Requires override to ingest.,False,
+X04,MEDIUM,database,fact_lithology,0,lith_code_raw,OB,,"Code 'OB' in fact_lithology.lith_code_raw has no matching entry in ref_codes (code_type='lithology'). Needs mapping via lookup, fuzzy match, or AI-assisted classification.",False,
+X04,MEDIUM,database,fact_lithology,0,lith_code_raw,A,,"Code 'A' in fact_lithology.lith_code_raw has no matching entry in ref_codes (code_type='lithology'). Needs mapping via lookup, fuzzy match, or AI-assisted classification.",False,
+X04,MEDIUM,database,fact_lithology,0,lith_code_raw,G,,"Code 'G' in fact_lithology.lith_code_raw has no matching entry in ref_codes (code_type='lithology'). Needs mapping via lookup, fuzzy match, or AI-assisted classification.",False,
+X04,MEDIUM,database,fact_lithology,0,lith_code_raw,MO,,"Code 'MO' in fact_lithology.lith_code_raw has no matching entry in ref_codes (code_type='lithology'). Needs mapping via lookup, fuzzy match, or AI-assisted classification.",False,
+X04,MEDIUM,database,fact_lithology,0,lith_code_raw,BX,,"Code 'BX' in fact_lithology.lith_code_raw has no matching entry in ref_codes (code_type='lithology'). Needs mapping via lookup, fuzzy match, or AI-assisted classification.",False,
