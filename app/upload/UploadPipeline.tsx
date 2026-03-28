@@ -324,7 +324,7 @@ async function classifyFile(file: File): Promise<ProcessedFile> {
 }
 
 async function parseXlsx(file: File, result: ProcessedFile) {
-  const XLSX = (await import('xlsx')).default;
+  const XLSX = await import('xlsx');
   const buffer = await file.arrayBuffer();
   const wb = XLSX.read(buffer, { type: 'array' });
   result.sheets = wb.SheetNames;
