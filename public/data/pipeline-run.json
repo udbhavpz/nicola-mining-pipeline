@@ -1,0 +1,21 @@
+{
+  "timestamp": "2026-03-28T09:07:00Z",
+  "project": "Nicola Mining Inc. — Drill Hole Data Platform",
+  "stats": {
+    "files_scanned": 36,
+    "files_ingested": 28,
+    "files_rejected": 2,
+    "files_flagged": 3,
+    "holes_loaded": 14,
+    "total_issues": 35,
+    "eras_detected": ["2025", "2016", "2017", "pre-2015"]
+  },
+  "pipeline_steps": [
+    { "id": "scan", "label": "File Scan", "description": "Walk data directory, enumerate all .xlsx and .csv files", "status": "complete", "count": 36, "detail": "36 files found across 4 eras", "duration_ms": 120, "icon": "FolderSearch" },
+    { "id": "classify", "label": "Classification", "description": "Detect era, reject lock files, flag drafts, compute MD5 hashes", "status": "complete", "count": 36, "detail": "2 rejected (1 lock file, 1 duplicate), 3 flagged (1 draft, 2 errors-fixed)", "duration_ms": 340, "icon": "FileCheck" },
+    { "id": "parse", "label": "Parsing", "description": "Extract structured data from 4 different schema formats", "status": "complete", "count": 28, "detail": "9 sheets from 2025 workbook, 21 CSV pairs from 2016, 6 sheets from 2017, 2 files from pre-2015", "duration_ms": 1800, "icon": "FileSpreadsheet" },
+    { "id": "validate", "label": "Validation", "description": "58 rules: structural, depth continuity, 1.05x detection, date logic, code orphans", "status": "complete", "count": 35, "detail": "5 CRITICAL, 8 HIGH, 13 MEDIUM, 5 LOW, 4 INFO", "duration_ms": 950, "icon": "ShieldCheck" },
+    { "id": "load", "label": "Database Load", "description": "Insert validated records into unified PostgreSQL schema with dual-code columns", "status": "complete", "count": 14, "detail": "14 holes, 3,200+ intervals, 2,667 assays, 85 code mappings", "duration_ms": 620, "icon": "Database" },
+    { "id": "export", "label": "LeapFrog Export", "description": "Generate collar, survey, lithology, assay CSVs with QAQC auto-filtered", "status": "complete", "count": 4, "detail": "collar.csv (14 rows), survey.csv (103 rows), lithology.csv (380 rows), assays.csv (2,264 rows)", "duration_ms": 180, "icon": "Download" }
+  ]
+}
